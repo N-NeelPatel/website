@@ -1,92 +1,307 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/montserrat";
 @import "@fontsource-variable/jetbrains-mono";
 
 /* Dark mode is class-based so the toggle can override the OS preference */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+  Tokens measured from gumroad.com (design-1CkgtELK.css + marketing markup), Dec 2026.
+  ABC Favorit is proprietary; Montserrat is the open fallback they publish.
+  --pink #ff90e8, --purple #90a8ed, --green #23a094, --orange #ffc900,
+  --yellow #f1f333, --red #dc341e, --gray #f4f4f0, --dark-gray #242423.
+  Borders are 1px solid black. Radii: 4px buttons, 999px pills, 1rem cards.
+  Shadows are hard offsets (2px / 3px / 4px / 8px), no blur.
+*/
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-sans: "Montserrat Variable", Avenir, Montserrat, Corbel, "URW Gothic", "Source Sans 3", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Semantic colours, switched per theme below */
+  --color-pink: #ff90e8;
+  --color-purple: #90a8ed;
+  --color-green: #23a094;
+  --color-orange: #ffc900;
+  --color-red: #dc341e;
+  --color-yellow: #f1f333;
+  --color-cream: #f4f4f0;
+  --color-ink: #242423;
+
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-border: var(--border);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+  --color-border: var(--line);
 }
 
 :root {
-  --bg: #fafaf9;
+  --bg: #f4f4f0;
   --surface: #ffffff;
-  --border: #e7e5e4;
-  --fg: #1c1917;
-  --muted: #57534e;
-  --accent: #047857;
-  --accent-soft: #d1fae5;
+  --fg: #000000;
+  --muted: #242423;
+  --line: #000000;
+  --shadow: #000000;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0b0d0c;
-  --surface: #121614;
-  --border: #232a26;
-  --fg: #ecefed;
-  --muted: #9aa49f;
-  --accent: #34d399;
-  --accent-soft: #0f2a20;
+  --bg: #000000;
+  --surface: #242423;
+  --fg: #ffffff;
+  --muted: #dddddd;
+  --line: rgba(255, 255, 255, 0.35);
+  --shadow: rgba(255, 255, 255, 0.35);
   color-scheme: dark;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
   body {
     @apply bg-bg text-fg font-sans antialiased;
-    font-feature-settings: "cv11", "ss01";
+    overflow-x: clip;
+    font-weight: 400;
+    letter-spacing: -0.011em;
   }
   ::selection {
-    @apply bg-accent text-bg;
+    background: #ff90e8;
+    color: #000;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent rounded-sm;
+    outline: 3px solid #000;
+    outline-offset: 3px;
+  }
+  .dark :focus-visible {
+    outline-color: #f1f333;
+  }
+  /* Bright bands stay saturated in both themes, so the ring has to stay black. */
+  .dark .on-bright:focus-visible {
+    outline-color: #000;
+  }
+  a:visited {
+    color: inherit;
   }
 }
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-5xl px-5 sm:px-8;
-  }
-  .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.18em] text-accent;
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
   .section-title {
-    @apply text-2xl font-semibold tracking-tight sm:text-3xl;
-  }
-  .card {
-    @apply rounded-2xl border border-border bg-surface;
-  }
-  .chip {
-    @apply inline-flex items-center rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted;
-  }
-  .link-underline {
-    @apply underline decoration-border underline-offset-4 transition-colors hover:decoration-accent;
+    @apply text-4xl font-bold leading-[0.95] tracking-tight text-balance sm:text-5xl lg:text-6xl;
   }
 
-  /* Long-form case study text */
+  /* Small sticker label. Always black-on-light so it reads on colour bands and dark cards. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    border: 1px solid #000;
+    border-radius: 999px;
+    background: #fff;
+    color: #000;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+    box-shadow: 2px 2px 0 0 #000;
+  }
+  .dark .tag {
+    box-shadow: 2px 2px 0 0 #ff90e8;
+  }
+
+  /* Secondary button: hard shadow, lifts on hover, presses into the shadow on active. */
+  .press {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid #000;
+    border-radius: 4px;
+    background: #fff;
+    color: #000;
+    padding: 0.95rem 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    box-shadow: 4px 4px 0 0 #000;
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+  .press:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 0 #000;
+    background: #fff;
+  }
+  .press:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 #000;
+  }
+
+  /* Layered sticker button. Red and yellow sheets sit offset; the face lifts off them. */
+  .sticker-link {
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+    color: #fff;
+    text-decoration: none;
+    vertical-align: middle;
+  }
+  .sticker-link-back,
+  .sticker-link-mid {
+    position: absolute;
+    inset: 0;
+    border: 1px solid #000;
+    border-radius: 4px;
+    transition: transform 150ms ease;
+  }
+  .sticker-link-back {
+    background: #dc341e;
+    transform: translate(6px, 6px);
+  }
+  .sticker-link-mid {
+    background: #f1f333;
+    transform: translate(3px, 3px);
+  }
+  .sticker-link-face {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    border: 1px solid #000;
+    border-radius: 4px;
+    background: #000;
+    color: #fff;
+    padding: 0.95rem 1.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+  .sticker-link:hover .sticker-link-back,
+  .sticker-link:focus-visible .sticker-link-back {
+    transform: translate(12px, 12px);
+  }
+  .sticker-link:hover .sticker-link-mid,
+  .sticker-link:focus-visible .sticker-link-mid {
+    transform: translate(7px, 7px);
+  }
+  .sticker-link:hover .sticker-link-face,
+  .sticker-link:focus-visible .sticker-link-face {
+    transform: translate(-6px, -6px);
+    background: #ff90e8;
+    color: #000;
+  }
+  .sticker-link-on-pink:hover .sticker-link-face,
+  .sticker-link-on-pink:focus-visible .sticker-link-face {
+    background: #f1f333;
+    color: #000;
+  }
+  .sticker-link:active .sticker-link-back {
+    transform: translate(2px, 2px);
+  }
+  .sticker-link:active .sticker-link-mid {
+    transform: translate(1px, 1px);
+  }
+  .sticker-link:active .sticker-link-face {
+    transform: translate(5px, 5px);
+    background: #ff90e8;
+    color: #000;
+  }
+  .sticker-link-on-pink:active .sticker-link-face {
+    background: #f1f333;
+  }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    height: 2.75rem;
+    width: 2.75rem;
+    border: 1px solid #000;
+    border-radius: 4px;
+    background: #fff;
+    color: #000;
+    box-shadow: 3px 3px 0 0 #000;
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+  .icon-btn-lg {
+    height: 3rem;
+    width: 3rem;
+  }
+  .dark .icon-btn {
+    box-shadow: 3px 3px 0 0 #ff90e8;
+  }
+  .icon-btn:hover {
+    transform: translate(-3px, -3px);
+    background: #f1f333;
+    box-shadow: 6px 6px 0 0 #000;
+  }
+  .dark .icon-btn:hover {
+    box-shadow: 6px 6px 0 0 #f1f333;
+  }
+  .icon-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 0 #000;
+  }
+
+  .card-sticker {
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: 4px 4px 0 0 var(--shadow);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+  a.card-sticker:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 0 var(--shadow);
+  }
+  a.card-sticker:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 var(--shadow);
+  }
+
+  [data-header] {
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Yellow hero stays #f1f333 with black ink in both themes. */
+  .hero-band {
+    background-color: #f1f333;
+    color: #000;
+    border-bottom: 1px solid #000;
+  }
+
+  a.tag {
+    text-decoration: none;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+  a.tag:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 0 #000;
+  }
+  .dark a.tag:hover {
+    box-shadow: 4px 4px 0 0 #ff90e8;
+  }
+
   .prose-case {
-    @apply text-[17px] leading-8 text-fg/90;
+    @apply text-[17px] leading-8;
+    color: var(--fg);
   }
   .prose-case h2 {
-    @apply mt-12 mb-4 text-xl font-semibold tracking-tight text-fg;
+    @apply mt-12 mb-4 text-2xl font-bold leading-tight tracking-tight text-balance;
+    color: var(--fg);
   }
   .prose-case h3 {
-    @apply mt-8 mb-3 font-semibold text-fg;
+    @apply mt-8 mb-3 text-xl font-bold;
+    color: var(--fg);
   }
   .prose-case p {
     @apply my-5;
@@ -99,31 +314,93 @@
   }
   .prose-case ul > li::before {
     content: "";
-    @apply absolute left-0 top-[0.8em] h-1.5 w-1.5 rounded-full bg-accent;
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    height: 0.7rem;
+    width: 0.7rem;
+    border: 1px solid #000;
+    background: #ff90e8;
   }
   .prose-case strong {
-    @apply font-semibold text-fg;
+    @apply font-bold;
+    color: var(--fg);
   }
   .prose-case blockquote {
-    @apply my-8 border-l-2 border-accent pl-5 text-lg italic text-muted;
+    margin: 2rem 0;
+    border-left: 4px solid #000;
+    padding: 0.15rem 0 0.15rem 1rem;
+    font-weight: 600;
+    color: var(--fg);
   }
   .prose-case code {
-    @apply rounded bg-accent-soft px-1.5 py-0.5 font-mono text-[0.85em];
+    border: 1px solid #000;
+    border-radius: 4px;
+    background: #f1f333;
+    color: #000;
+    padding: 0.1rem 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
   }
   .prose-case a {
-    @apply text-accent underline underline-offset-4;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .prose-case a:hover {
+    background: #ff90e8;
+    color: #000;
   }
 }
 
-/* Gentle reveal on scroll; off for people who prefer less motion */
+/* Scroll reveal is opacity-only so it doesn't fight the sticker transforms. */
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
     opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition: opacity 0.45s ease;
   }
   .reveal.is-visible {
     opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .press,
+  .sticker-link-back,
+  .sticker-link-mid,
+  .sticker-link-face,
+  a.tag,
+  .icon-btn,
+  .card-sticker {
+    transition: none;
+  }
+  .press:hover,
+  .press:active,
+  a.tag:hover,
+  .icon-btn:hover,
+  .icon-btn:active,
+  a.card-sticker:hover,
+  a.card-sticker:active,
+  .sticker-link:hover .sticker-link-back,
+  .sticker-link:hover .sticker-link-mid,
+  .sticker-link:hover .sticker-link-face,
+  .sticker-link:focus-visible .sticker-link-back,
+  .sticker-link:focus-visible .sticker-link-mid,
+  .sticker-link:focus-visible .sticker-link-face,
+  .sticker-link:active .sticker-link-back,
+  .sticker-link:active .sticker-link-mid,
+  .sticker-link:active .sticker-link-face {
     transform: none;
+  }
+  .sticker-link-back {
+    transform: translate(6px, 6px);
+  }
+  .sticker-link-mid {
+    transform: translate(3px, 3px);
   }
 }

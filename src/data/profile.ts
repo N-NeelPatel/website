@@ -11,8 +11,15 @@ export const profile = {
   headline: "Senior backend & AI engineer",
   pitch:
     "I build the parts of production systems that can't be wrong: the write path behind AI agents, and the integrations B2B platforms depend on when the other side fails.",
+  // His public GitHub bio says "Open Source Contributor". Recent public
+  // events are pull requests, reviews and issue comments. No project names
+  // or counts here: those move, and the site should not over-claim them.
+  opensource: {
+    label: "Active open source contributor",
+    line: "I contribute to open source in public: pull requests, reviews and issues on",
+  },
   intro:
-    "5+ years building backend-heavy SaaS in Python, Django and PostgreSQL. At OpenSolar I own platform integrations and the backend of Ada, a production AI agent used by 3,500+ solar installer organisations. Before that I was the first engineer at ONBO, where I set the architecture and grew the team to four.",
+    "6+ years building backend-heavy SaaS in Python, Django and PostgreSQL. At OpenSolar I own platform integrations and the backend of Ada, a production AI agent used by 3,500+ solar installer organisations. Before that I was the first engineer at ONBO, where I set the architecture and grew the team to four.",
   roles: ["Senior Backend", "Founding Engineer", "Distributed Systems & AI", "Forward Deployed"],
   email: "neel.patel3337@gmail.com",
   socials: {

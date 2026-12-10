@@ -41,7 +41,7 @@ const personSchema = {
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
     <link rel="sitemap" href={url("/sitemap-index.xml")} />
-    <meta name="theme-color" content="#0b0d0c" />
+    <meta name="theme-color" content="#000000" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={profile.name} />
@@ -63,10 +63,11 @@ const personSchema = {
       const saved = localStorage.getItem("theme");
       const dark = saved ? saved === "dark" : !window.matchMedia("(prefers-color-scheme: light)").matches;
       document.documentElement.classList.toggle("dark", dark);
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#000000" : "#f4f4f0");
     </script>
   </head>
   <body class="min-h-screen">
-    <a href="#main" class="sr-only z-50 rounded-md bg-accent px-4 py-2 text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+    <a href="#main" class="sr-only z-50 rounded-[4px] border border-black bg-black px-4 py-2 font-semibold text-yellow focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
       Skip to content
     </a>
     <Header />

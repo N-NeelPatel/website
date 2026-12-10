@@ -1,16 +1,21 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
+import StickerLink from "../components/StickerLink.astro";
 import { url } from "../lib/url";
 ---
 
 <Layout title="Page not found | Neel Patel">
-  <section class="container-page py-32 text-center">
-    <p class="font-mono text-sm text-accent">404</p>
-    <h1 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">This page doesn't exist</h1>
-    <p class="mt-4 text-muted">It may have moved when the site was rebuilt.</p>
-    <a href={url("/")} class="mt-10 inline-flex items-center gap-2 rounded-xl bg-fg px-5 py-3 text-sm font-medium text-bg hover:bg-accent">
-      <Icon name="arrow-left" class="h-4 w-4" /> Back home
-    </a>
+  <section class="border-b border-black bg-orange text-center text-black dark:border-white/35">
+    <div class="container-page py-24 sm:py-32">
+      <p class="tag mx-auto bg-white">404</p>
+      <h1 class="mt-6 text-4xl font-bold tracking-tight sm:text-6xl">This page doesn't exist</h1>
+      <p class="mx-auto mt-4 max-w-md text-lg font-medium">It may have moved when the site was rebuilt.</p>
+      <div class="mt-10">
+        <StickerLink href={url("/")}>
+          <Icon name="arrow-left" class="h-4 w-4" /> Back home
+        </StickerLink>
+      </div>
+    </div>
   </section>
 </Layout>

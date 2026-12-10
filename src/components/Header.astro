@@ -12,18 +12,33 @@ const nav = [
 ];
 ---
 
-<header class="sticky top-0 z-40 border-b border-transparent bg-bg/75 backdrop-blur-md transition-colors" data-header>
-  <div class="container-page flex h-16 items-center justify-between">
-    <a href={url("/")} class="group flex items-center gap-2.5 font-semibold tracking-tight">
-      <span class="grid h-8 w-8 place-items-center rounded-lg bg-fg font-mono text-xs text-bg transition-colors group-hover:bg-accent">NP</span>
-      <span class="hidden sm:inline">{profile.name}</span>
+<header
+  class="sticky top-0 z-40 bg-white text-black transition-colors dark:bg-black dark:text-white"
+  data-header
+>
+  <div class="container-page flex h-16 items-center justify-between gap-3 lg:h-20">
+    <a href={url("/")} class="flex min-w-0 items-center gap-2.5 font-bold tracking-tight">
+      <span
+        class="grid h-10 w-10 shrink-0 place-items-center rounded-[4px] border border-black bg-pink text-sm text-black shadow-[2px_2px_0_0_#000]"
+      >
+        NP
+      </span>
+      <span class="hidden truncate sm:inline">{profile.name}</span>
     </a>
     <nav aria-label="Main" class="flex items-center gap-1 sm:gap-2">
-      <ul class="flex items-center gap-0.5 text-sm text-muted sm:gap-1">
+      <ul class="flex items-center gap-0.5 text-sm font-semibold sm:gap-1">
         {
           nav.map((item) => (
             <li class:list={[item.wide && "hidden sm:block"]}>
-              <a href={item.href} class="rounded-md px-2 py-1.5 transition-colors hover:text-fg sm:px-3">
+              <a
+                href={item.href}
+                class:list={[
+                  "inline-flex rounded-full px-2.5 py-1.5 transition-colors sm:px-3",
+                  item.label === "Contact"
+                    ? "border border-black bg-black text-white hover:bg-pink hover:text-black dark:border-white/35"
+                    : "hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black",
+                ]}
+              >
                 {item.label}
               </a>
             </li>
@@ -33,7 +48,7 @@ const nav = [
       <button
         type="button"
         data-theme-toggle
-        class="ml-1 grid h-9 w-9 place-items-center rounded-lg border border-border text-muted transition-colors hover:text-fg"
+        class="ml-1 grid h-10 w-10 place-items-center rounded-full border border-black text-black transition-colors hover:bg-yellow dark:border-white/35 dark:text-white dark:hover:bg-white dark:hover:text-black"
         aria-label="Toggle colour theme"
       >
         <Icon name="sun" class="hidden h-4 w-4 dark:block" />
@@ -44,13 +59,14 @@ const nav = [
 </header>
 
 <script>
-  const header = document.querySelector<HTMLElement>("[data-header]");
-  const onScroll = () => header?.classList.toggle("border-border", window.scrollY > 8);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+  const applyTheme = (dark: boolean) => {
+    document.documentElement.classList.toggle("dark", dark);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#000000" : "#f4f4f0");
+  };
 
   document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
-    const dark = document.documentElement.classList.toggle("dark");
+    const dark = !document.documentElement.classList.contains("dark");
+    applyTheme(dark);
     localStorage.setItem("theme", dark ? "dark" : "light");
   });
 </script>

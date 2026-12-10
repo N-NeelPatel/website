@@ -1,0 +1,23 @@
+---
+interface Props {
+  href: string;
+  /** "pink" face on hover (for yellow/cream). "yellow" face on hover (for a pink band). */
+  hover?: "pink" | "yellow";
+  class?: string;
+}
+
+const { href, hover = "pink", class: className } = Astro.props;
+const external = href.startsWith("http");
+---
+
+<a
+  href={href}
+  class:list={["sticker-link on-bright", hover === "yellow" && "sticker-link-on-pink", className]}
+  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+>
+  <span class="sticker-link-back" aria-hidden="true"></span>
+  <span class="sticker-link-mid" aria-hidden="true"></span>
+  <span class="sticker-link-face">
+    <slot />
+  </span>
+</a>
