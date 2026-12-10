@@ -142,6 +142,16 @@
     transform: translate(4px, 4px);
     box-shadow: 0 0 0 0 #000;
   }
+  /* On a surface that flips in dark mode, the offset follows the theme shadow. */
+  .press.on-surface {
+    box-shadow: 4px 4px 0 0 var(--shadow);
+  }
+  .press.on-surface:hover {
+    box-shadow: 8px 8px 0 0 var(--shadow);
+  }
+  .press.on-surface:active {
+    box-shadow: 0 0 0 0 var(--shadow);
+  }
 
   /* Layered sticker button. Red and yellow sheets sit offset; the face lifts off them. */
   .sticker-link {
@@ -184,6 +194,10 @@
     line-height: 1.2;
     letter-spacing: -0.01em;
     transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+  .sticker-link-lg .sticker-link-face {
+    padding: 1.15rem 1.75rem;
+    font-size: 1.25rem;
   }
   .sticker-link:hover .sticker-link-back,
   .sticker-link:focus-visible .sticker-link-back {
@@ -275,6 +289,13 @@
   /* Yellow hero stays #f1f333 with black ink in both themes. */
   .hero-band {
     background-color: #f1f333;
+    color: #000;
+    border-bottom: 1px solid #000;
+  }
+
+  /* Closing band stays orange #ffc900 with black ink in both themes. */
+  .cta-band {
+    background-color: #ffc900;
     color: #000;
     border-bottom: 1px solid #000;
   }
